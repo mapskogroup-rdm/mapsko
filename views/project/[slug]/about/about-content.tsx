@@ -12,9 +12,9 @@ const AboutContent = () => {
         <h1 className="text-sky-700 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold uppercase text-center px-4">
           Discover Mapsko {property.name}
         </h1>
-        <p className="text-center text-neutral-500 text-sm sm:text-base md:text-lg font-light uppercase px-4">
+        <h2 className="text-center text-neutral-500 text-sm sm:text-base md:text-lg font-light uppercase px-4">
           {property.headline}
-        </p>
+        </h2>
       </div>
 
       <div className="text-center text-neutral-500 text-lg font-light max-w-[1084px] mx-auto">

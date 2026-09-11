@@ -35,9 +35,9 @@ const BlogsList = ({ categoryBlogs }: Props) => {
 
             <div className="p-4 sm:p-5 md:p-6 flex flex-col flex-1 justify-between">
               <div className="flex flex-col gap-3 sm:gap-4 pb-3">
-                <h3 className="text-sky-700 text-xl sm:text-2xl md:text-3xl font-medium line-clamp-2 leading-tight sm:leading-8 md:leading-10">
+                <h2 className="text-sky-700 text-xl sm:text-2xl md:text-3xl font-medium line-clamp-2 leading-tight sm:leading-8 md:leading-10">
                   {blog.title}
-                </h3>
+                </h2>
                 <p className="text-neutral-500 text-sm sm:text-base md:text-lg font-light line-clamp-3 sm:line-clamp-4 leading-6 sm:leading-7">
                   {blog.shortDescription}
                 </p>

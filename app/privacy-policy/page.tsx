@@ -68,7 +68,7 @@ const Page = () => {
           <br />
           <br />
         </p>
-        <h2 className="font-bold">
+        <h2 className="font-bold text-center">
           Thank you for reading our privacy policy!
         </h2>
       </div>

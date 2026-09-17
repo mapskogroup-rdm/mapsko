@@ -113,8 +113,9 @@ export async function POST(req: Request) {
     });
 
     if (error) {
+      console.error("Resend error:", error);
       return NextResponse.json(
-        { success: false, message: "Failed to send email" },
+        { success: false, message: error.message || "Failed to send email" },
         { status: 500 }
       );
     }

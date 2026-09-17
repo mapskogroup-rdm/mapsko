@@ -67,10 +67,10 @@ const Page = () => {
           any changes.
           <br />
           <br />
-          <span className="font-bold">
-            Thank you for reading our privacy policy!
-          </span>
         </p>
+        <h2 className="font-bold">
+          Thank you for reading our privacy policy!
+        </h2>
       </div>
 
       <Footer />

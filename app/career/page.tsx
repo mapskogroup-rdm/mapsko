@@ -22,7 +22,7 @@ export const metadata = {
 const Page = () => {
   return (
     <main>
-      <HeroSection />
+      <HeroSection headingAsP />
       <div className="w-full flex justify-center py-5">
         <Navigator
           routes={[

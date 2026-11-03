@@ -24,9 +24,9 @@ const NewsSection = async ({ asH1 }: Props = {}) => {
               Latest News
             </h2>
           )}
-          <p className="text-center text-neutral-500 text-sm sm:text-base md:text-lg font-light uppercase px-4">
+          <h2 className="text-center text-neutral-500 text-sm sm:text-base md:text-lg font-light uppercase px-4">
             Stay updated with the latest news and updates from Mapsko.
-          </p>
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
@@ -43,11 +43,7 @@ const NewsSection = async ({ asH1 }: Props = {}) => {
                   height={315}
                   className="w-full object-cover"
                 />
-                {asH1 ? (
-                  <h2 className="text-lg font-bold">{item.title}</h2>
-                ) : (
-                  <h3 className="text-lg font-bold">{item.title}</h3>
-                )}
+                <p className="text-lg font-bold">{item.title}</p>
                 <p className="text-sm text-gray-500">{item.shortDescription}</p>
               </Link>
             );

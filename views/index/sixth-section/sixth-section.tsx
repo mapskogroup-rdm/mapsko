@@ -1,10 +1,10 @@
 import React from "react";
 import Image from "next/image";
-import hindustanTimes from "./hindustan-times.png";
-import timesOfIndia from "./times-of-india.png";
-import hindustanHindi from "./hindustan-hindi.png";
-import theHindu from "./the-hindu.png";
-import indianExpress from "./indian-express.png";
+import hindustanTimes from "./hindustan-times.webp";
+import timesOfIndia from "./times-of-india.webp";
+import hindustanHindi from "./hindustan-hindi.webp";
+import theHindu from "./the-hindu.webp";
+import indianExpress from "./indian-express.webp";
 
 const logos = [
   { src: hindustanTimes, alt: "Hindustan Times" },

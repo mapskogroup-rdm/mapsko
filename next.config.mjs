@@ -32,6 +32,12 @@ const nextConfig = {
         destination: "/project/royale-ville",
         permanent: true,
       },
+      // PNG assets were converted to WebP; keep old image URLs working
+      {
+        source: "/assets/:path(.*)\\.png",
+        destination: "/assets/:path.webp",
+        permanent: true,
+      },
     ];
   },
   webpack(config) {

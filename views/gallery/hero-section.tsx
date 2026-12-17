@@ -5,7 +5,7 @@ const HeroSection = () => {
   return (
     <div>
       <ImageBackground
-        src="/assets/hero-banners/gallery-hero.png"
+        src="/assets/hero-banners/gallery-hero.webp"
         overlayOpacity={0.6}
         alt="landing-hero"
         width={1000}

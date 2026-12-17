@@ -1,6 +1,6 @@
 import Logo from "@/assets/icons/mapsko-logo.svg";
 import Image from "next/image";
-import SecondSectionImage from "./697b2a4de26b2466903223bd83f60d17ce513d30.png";
+import SecondSectionImage from "./697b2a4de26b2466903223bd83f60d17ce513d30.webp";
 
 const SecondSection = () => {
   return (

@@ -9,7 +9,7 @@ const HeroSection = ({ headingAsP }: Props = {}) => {
   return (
     <div>
       <ImageBackground
-        src="/assets/hero-banners/careers-hero.png"
+        src="/assets/hero-banners/careers-hero.webp"
         overlayOpacity={0.6}
         alt="landing-hero"
         width={1000}

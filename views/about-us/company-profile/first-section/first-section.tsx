@@ -6,7 +6,7 @@ const FirstSection = () => {
     <div className="common-frame-box py-8 sm:py-12 md:py-16 lg:py-20 xl:py-28 flex flex-col lg:flex-row justify-around items-center gap-8 sm:gap-12 md:gap-16 lg:gap-24">
       <div className="w-full lg:w-auto shrink-0">
         <Image
-          src="/assets/mapsko-detailed-logo.png"
+          src="/assets/mapsko-detailed-logo.webp"
           alt="first-section"
           width={1000}
           height={1000}

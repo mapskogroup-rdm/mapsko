@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Logo from "@/assets/icons/mapsko-logo.svg";
-import KrishanSinglaImage from "./Generated Image November 06, 2025 - 12_12PM.png";
+import KrishanSinglaImage from "./Generated Image November 06, 2025 - 12_12PM.webp";
 
 const SecondSection = () => {
   return (

@@ -4,11 +4,19 @@ import Navbar from "@/components/navbar/navbar";
 import Link from "next/link";
 import React, { useState, useEffect, useRef } from "react";
 
+// Base paths: each video ships in three encodings (see videoFormats)
 const videos = [
-  "/assets/banner video 1.mp4",
-  "/assets/banner video 2.mp4",
-  "/assets/Banner video (3).mp4",
-  "/assets/Banner video (4).mp4",
+  "/assets/banner video 1",
+  "/assets/banner video 2",
+  "/assets/Banner video (3)",
+  "/assets/Banner video (4)",
+];
+
+// The browser downloads only the first format it can play, so keep best quality first
+const videoFormats = [
+  { suffix: ".av1.mp4", type: 'video/mp4; codecs="av01.0.09M.10"' }, // Chrome, Edge, Firefox, Android, newer Apple
+  { suffix: ".hevc.mp4", type: 'video/mp4; codecs="hvc1.1.6.L123.B0"' }, // Older iPhones, iPads and Macs
+  { suffix: ".mp4", type: "video/mp4" }, // H.264 fallback for everything else
 ];
 
 const HeroSection = () => {
@@ -44,15 +52,26 @@ const HeroSection = () => {
           <video
             key={src}
             ref={(el) => { videoRefs.current[index] = el; }}
-            src={src}
             muted
             playsInline
+            // Only fetch what is on screen, plus the next video's metadata
+            preload={
+              index === currentVideo
+                ? "auto"
+                : index === (currentVideo + 1) % videos.length
+                  ? "metadata"
+                  : "none"
+            }
             onEnded={goNext}
             className={`w-full h-full object-cover absolute top-0 left-0 transition-opacity duration-[1500ms] ease-in-out ${
               index === currentVideo ? "opacity-100" : "opacity-0"
             }`}
             style={{ zIndex: index === currentVideo ? 1 : 0 }}
-          />
+          >
+            {videoFormats.map(({ suffix, type }) => (
+              <source key={suffix} src={`${src}${suffix}`} type={type} />
+            ))}
+          </video>
         ))}
       </div>
 

@@ -2,7 +2,7 @@ import FirstSection from "./first-section/first-section";
 import HeroSection from "./hero-section";
 import SecondSection from "./second-section/second-section";
 import ThirdSection from "./third-section/third-section";
-import BuildingImage from "./9239a29228e25fea07ea4879103ec248811b07df.png";
+import BuildingImage from "./9239a29228e25fea07ea4879103ec248811b07df.webp";
 // import FourthSection removed per request (section hidden)
 
 import FifthSection from "./fifth-section/fifth-section";

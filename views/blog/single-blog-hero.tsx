@@ -9,7 +9,7 @@ interface SingleBlogHeroProps {
 }
 
 const SingleBlogHero = ({ title, coverImage }: SingleBlogHeroProps) => {
-  const imageUrl = urlForImage(coverImage)?.url() || "/assets/hero-banners/blogs-hero.png";
+  const imageUrl = urlForImage(coverImage)?.url() || "/assets/hero-banners/blogs-hero.webp";
 
   return (
     <div>

@@ -52,7 +52,7 @@ const FirstSection = () => {
 
         <div className="w-full md:w-1/3 flex justify-center">
           <Image
-            src={"/assets/mapsko-detailed-logo.png"}
+            src={"/assets/mapsko-detailed-logo.webp"}
             alt="first-section-image"
             width={500}
             height={500}

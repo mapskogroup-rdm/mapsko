@@ -4,11 +4,21 @@ import { parseBody } from "next-sanity/webhook";
 
 type SanityWebhookPayload = {
   _type: string;
-  slug?: {
-    current?: string;
-  };
 };
 
+// Sanity document types that appear on the website
+const CONTENT_TYPES = new Set([
+  "project",
+  "blog",
+  "news",
+  "featuredIn",
+  "landingPage",
+]);
+
+/**
+ * Called by a Sanity webhook when content is published, changed or deleted, so
+ * edits show up right away instead of after the cache time in lib/sanity.client.ts.
+ */
 export async function POST(req: NextRequest) {
   try {
     const { isValidSignature, body } = await parseBody<SanityWebhookPayload>(
@@ -26,68 +36,22 @@ export async function POST(req: NextRequest) {
       return new Response("Bad Request: Missing _type", { status: 400 });
     }
 
-    // Handle different document types
-    const documentType = body._type;
-    const slug = body.slug?.current;
-
-    // Define route mapping for each document type
-    const routeMap: Record<string, string> = {
-      project: "/project",
-      blog: "/blog",
-      news: "/news",
-    };
-
-    const basePath = routeMap[documentType];
-
-    if (basePath) {
-      const additionalProjectPaths = [
-        "/projects/residential-projects",
-        "/projects/commercial-projects",
-        "/projects/project-updates",
-        "/gallery",
-        "/ready-to-move-in",
-        "/",
-      ];
-
-      if (slug) {
-        // Revalidate the specific page
-        const pagePath = `${basePath}/${slug}`;
-        revalidatePath(pagePath, "page");
-
-        // Also revalidate the listing page (e.g., /blog, /projects)
-        revalidatePath(basePath, "page");
-
-        additionalProjectPaths.forEach((path) => revalidatePath(path, "page"));
-
-        console.log(`Revalidated ${documentType} page: ${pagePath}`);
-
-        return NextResponse.json({
-          revalidated: true,
-          now: Date.now(),
-          path: pagePath,
-          type: documentType,
-        });
-      } else {
-        // If slug is missing, revalidate all pages of this type
-        // This is useful for deletions or when slug changes
-        revalidatePath(basePath, "layout");
-        additionalProjectPaths.forEach((path) =>
-          revalidatePath(path, "layout")
-        );
-        console.log(`Revalidated all ${documentType} pages (slug missing)`);
-
-        return NextResponse.json({
-          revalidated: true,
-          now: Date.now(),
-          path: `${basePath}/*`,
-          type: documentType,
-        });
-      }
+    if (!CONTENT_TYPES.has(body._type)) {
+      return NextResponse.json({
+        revalidated: false,
+        reason: `Type "${body._type}" is not configured for revalidation`,
+      });
     }
 
+    // Refresh every page: content is shared widely (the footer lists projects on all
+    // pages), and each page is only rebuilt when someone next visits it.
+    revalidatePath("/", "layout");
+    console.log(`Revalidated all pages after a ${body._type} change`);
+
     return NextResponse.json({
-      revalidated: false,
-      reason: `Type "${body._type}" is not configured for revalidation`,
+      revalidated: true,
+      now: Date.now(),
+      type: body._type,
     });
   } catch (err: any) {
     console.error("Error revalidating:", err);

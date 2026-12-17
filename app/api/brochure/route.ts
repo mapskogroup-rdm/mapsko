@@ -2,21 +2,12 @@ import { type NextRequest, NextResponse } from "next/server";
 
 const ALLOWED_HOSTS = new Set(["cdn.sanity.io"]);
 
-function sanitizeFilename(input: string) {
-  const trimmed = input.trim() || "brochure.pdf";
-  const safe = trimmed
-    .replace(/[/\\]/g, "_")
-    .replace(/[^\w.\- ()]/g, "_")
-    .replace(/\s+/g, " ")
-    .slice(0, 150);
-
-  return safe.toLowerCase().endsWith(".pdf") ? safe : `${safe}.pdf`;
-}
-
+/**
+ * Project pages link to the PDF on Sanity's CDN directly. This route only keeps
+ * older /api/brochure links working, by redirecting instead of proxying the file.
+ */
 export async function GET(req: NextRequest) {
-  const url = new URL(req.url);
-  const rawFileUrl = url.searchParams.get("url");
-  const rawFilename = url.searchParams.get("filename") || "brochure.pdf";
+  const rawFileUrl = new URL(req.url).searchParams.get("url");
 
   if (!rawFileUrl) {
     return NextResponse.json(
@@ -25,9 +16,9 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  let upstream: URL;
+  let target: URL;
   try {
-    upstream = new URL(rawFileUrl);
+    target = new URL(rawFileUrl);
   } catch {
     return NextResponse.json(
       { success: false, message: "Invalid 'url' query param" },
@@ -35,14 +26,14 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  if (upstream.protocol !== "https:") {
+  if (target.protocol !== "https:") {
     return NextResponse.json(
       { success: false, message: "Only https URLs are allowed" },
       { status: 400 }
     );
   }
 
-  if (!ALLOWED_HOSTS.has(upstream.host)) {
+  if (!ALLOWED_HOSTS.has(target.host)) {
     return NextResponse.json(
       { success: false, message: "URL host not allowed" },
       { status: 400 }
@@ -50,38 +41,15 @@ export async function GET(req: NextRequest) {
   }
 
   // Sanity file assets are typically under /files/
-  if (!upstream.pathname.startsWith("/files/")) {
+  if (!target.pathname.startsWith("/files/")) {
     return NextResponse.json(
       { success: false, message: "URL path not allowed" },
       { status: 400 }
     );
   }
 
-  const filename = sanitizeFilename(rawFilename);
+  // Ask Sanity to send the file as a download with its original filename
+  target.search = "?dl=";
 
-  let res: Response;
-  try {
-    res = await fetch(upstream, { cache: "no-store" });
-  } catch {
-    return NextResponse.json(
-      { success: false, message: "Failed to fetch brochure" },
-      { status: 502 }
-    );
-  }
-
-  if (!res.ok) {
-    return NextResponse.json(
-      { success: false, message: "Failed to fetch brochure" },
-      { status: 502 }
-    );
-  }
-
-  const contentType = res.headers.get("content-type") || "application/pdf";
-
-  const headers = new Headers();
-  headers.set("Content-Type", contentType);
-  headers.set("Content-Disposition", `attachment; filename="${filename}"`);
-  headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400");
-
-  return new NextResponse(res.body, { headers });
+  return NextResponse.redirect(target, 308);
 }

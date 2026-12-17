@@ -14,8 +14,6 @@ import type { Metadata, ResolvingMetadata } from "next";
 import { absoluteUrl, applyPageDefaults, toOgImage } from "@/lib/seo";
 import { buildRealEstateJsonLd } from "@/lib/jsonld";
 
-export const revalidate = 60;
-
 export async function generateStaticParams() {
   const slugs = await fetchProjectSlugs();
   return slugs.map((slug) => ({ slug }));
@@ -82,12 +80,8 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
   const brochureFilename =
     project.brochurePdf?.originalFilename ||
     `${project.slug ?? "project"}-brochure.pdf`;
-  const brochureDownloadHref = brochureUrl
-    ? `/api/brochure?${new URLSearchParams({
-      url: brochureUrl,
-      filename: brochureFilename,
-    }).toString()}`
-    : null;
+  // "?dl=" makes Sanity's CDN send the PDF as a download with its original filename
+  const brochureDownloadHref = brochureUrl ? `${brochureUrl}?dl=` : null;
 
   const ogImage =
     toOgImage(project.primaryCoverPhoto, { alt: project.name }) ||

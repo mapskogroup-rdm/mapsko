@@ -2,13 +2,17 @@ import HeroSection from "@/views/project/[slug]/contact/hero-section";
 import Footer from "@/components/footer/footer";
 import ContactForm from "@/views/contact/contact-form/contact-form";
 import ThirdSection from "@/views/contact/third-section/third-section";
-import { fetchProject } from "@/views/project/[slug]/project-data";
+import { fetchProject, fetchProjectSlugs } from "@/views/project/[slug]/project-data";
 import { notFound } from "next/navigation";
 import { PropertyDataProvider } from "@/views/project/[slug]/use-property-data";
 import type { Metadata, ResolvingMetadata } from "next";
 import { absoluteUrl, applyPageDefaults, toOgImage } from "@/lib/seo";
 
-export const revalidate = 60;
+// Without this, Next.js renders the page on every request instead of caching it
+export async function generateStaticParams() {
+  const slugs = await fetchProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
+}
 
 export async function generateMetadata(
   { params }: { params: Promise<{ slug: string }> },

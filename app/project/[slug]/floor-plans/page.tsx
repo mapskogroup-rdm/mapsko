@@ -1,13 +1,17 @@
 import Footer from "@/components/footer/footer";
 import FloorPlansContent from "@/views/project/[slug]/floor-plans/floor-plans-content";
 import HeroSection from "@/views/project/[slug]/floor-plans/hero-section";
-import { fetchProject } from "@/views/project/[slug]/project-data";
+import { fetchProject, fetchProjectSlugs } from "@/views/project/[slug]/project-data";
 import { PropertyDataProvider } from "@/views/project/[slug]/use-property-data";
 import { notFound } from "next/navigation";
 import type { Metadata, ResolvingMetadata } from "next";
 import { absoluteUrl, applyPageDefaults, toOgImage } from "@/lib/seo";
 
-export const revalidate = 60;
+// Without this, Next.js renders the page on every request instead of caching it
+export async function generateStaticParams() {
+  const slugs = await fetchProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
+}
 
 export async function generateMetadata(
   { params }: { params: Promise<{ slug: string }> },

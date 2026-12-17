@@ -18,8 +18,8 @@ const points = [
   },
   {
     icon: PlotTwoIcon,
-    label: "Cr Square Feet Delivered",
-    value: "1.01",
+    label: "Crore Square Feet Delivered",
+    value: "1.1",
   },
   {
     icon: HappyFamiliesIcon,
@@ -39,19 +39,13 @@ const FirstSection = () => {
 
           <div className="space-y-3 sm:space-y-3 md:space-y-4 text-neutral-500 text-sm sm:text-base md:text-lg font-light pt-3 sm:pt-4 md:pt-5">
             <p>
-              MAPSKO Group stands among the emerging leaders in Delhi-NCR&apos;s
-              real estate landscape, with a legacy that spans over two
-              decades.
+              MAPSKO Group stands among the emerging leaders in Delhi-NCR’s real estate landscape, with a legacy that spans over two decades.
             </p>
             <p>
-              Since the late 1990s, the group has delivered 23+ developments,
-              defined by strong execution, thoughtful planning, and enduring
-              value.
+              Since the late 1990s, the group has delivered 23+ developments, defined by strong execution, thoughtful planning, and enduring value.
             </p>
             <p>
-              This consistent delivery has established MAPSKO as a trusted
-              name, shaping spaces that balance design, functionality, and
-              long-term relevance.
+              This consistent delivery has established MAPSKO as a trusted name, shaping spaces that balance design, functionality, and long-term relevance.
             </p>
           </div>
         </div>
